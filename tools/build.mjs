@@ -37,8 +37,13 @@ const out = {
       end: !!s.end,
       placeName: b64(s.placeName || ''),
       placeClue: b64(s.placeClue || ''),
-      itemHint: b64(s.itemHint || '')
+      itemHint: b64(s.itemHint || ''),
+      checks: (s.checks || []).map(b64)
     };
+    if (type === 'quest') {
+      if (!s.riddle) throw new Error(`Durak ${i + 1}: 'quest' tipi için riddle gerekli`);
+      st.riddle = b64(s.riddle);
+    }
     if (type === 'riddle') {
       const salt = randomBytes(6).toString('hex');
       const answers = [...new Set((s.answers || []).map(norm).filter(Boolean))];

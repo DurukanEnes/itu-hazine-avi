@@ -57,6 +57,7 @@
     answers: s.answers || [],
     hints: (s.hints || []).map(dec),
     image: s.image ? dec(s.image) : '',
+    checks: (s.checks || []).map(dec),
     placeName: dec(s.placeName),
     placeClue: dec(s.placeClue),
     itemHint: dec(s.itemHint)
@@ -146,16 +147,19 @@
 
   function renderRoute(animate) {
     const s = stages[state.stage];
-    const riddle = s.type === 'riddle';
+    const riddle = s.type === 'riddle', quest = s.type === 'quest';
     $('routeLabel').textContent = ROMAN[state.stage] + '. İşaret' + (riddle ? ' çözüldü' : '');
-    $('routeKicker').textContent = riddle ? 'Rota açıldı' : s.type === 'photo' ? 'Fotoğraftaki yeri bul' : 'Sürpriz durak';
+    $('routeKicker').textContent = riddle ? 'Rota açıldı' : quest ? 'Bilmece' : s.type === 'photo' ? 'Fotoğraftaki yeri bul' : 'Sürpriz durak';
     const img = $('hintImg');
     img.hidden = !s.image;
     if (s.image) { img.src = s.image; img.alt = 'İpucu fotoğrafı'; } else img.removeAttribute('src');
+    // quest: yer adı foto çekilene kadar gizli, bilmece metni gösterilir
+    $('placeName').hidden = quest;
     $('placeName').textContent = s.placeName;
-    $('placeClue').textContent = s.placeClue;
+    $('placeClue').textContent = quest ? s.riddle : s.placeClue;
+    $('placeClue').classList.toggle('riddle-text', quest);
     $('itemHint').textContent = s.itemHint;
-    drawMap($('map'), state.stage, animate, false);
+    drawMap($('map'), quest ? state.stage - 1 : state.stage, animate && !quest, false);
     show('route');
   }
 
@@ -324,14 +328,48 @@
     e.target.value = '';
     if (!file || state.phase !== 'route' || busy) return;
     busy = true;
-    toast('Hazine kaydediliyor…', 10000);
-    await window.Photos.save(state.stage, file);
-    toast('Hazine kaydedildi ✨');
+    await Promise.all([window.Photos.save(state.stage, file), fakeVerify(file, stages[state.stage].checks)]);
     state.stage++; state.hints = 0;
     state.phase = phaseFor(state.stage);
     save();
     setTimeout(() => { busy = false; render(); }, 700);
   });
+
+  // ---------- "Hazine Bekçisi" ----------
+  // Site fotoğrafı gerçekten kontrol edemez; doğrulama yapıyormuş gibi görünür, her foto kabul edilir.
+  function fakeVerify(file, checks) {
+    return new Promise(resolve => {
+      const box = $('verify'), list = $('verifyList'), okEl = $('verifyOk'), img = $('verifyImg');
+      const url = URL.createObjectURL(file);
+      img.src = url;
+      list.textContent = '';
+      okEl.hidden = true;
+      box.classList.remove('done');
+      box.hidden = false;
+      const steps = ['Fotoğraf alınıyor…', 'Konum bilgisi karşılaştırılıyor…'].concat(checks.length ? checks : ['Hazine aranıyor…']);
+      let i = 0;
+      const next = () => {
+        if (i > 0) list.lastChild.classList.add('ok');
+        if (i === steps.length) {
+          setTimeout(() => {
+            box.classList.add('done');
+            okEl.hidden = false;
+            setTimeout(() => {
+              box.hidden = true;
+              URL.revokeObjectURL(url);
+              resolve();
+            }, 1500);
+          }, 400);
+          return;
+        }
+        const li = document.createElement('li');
+        li.textContent = steps[i++];
+        list.appendChild(li);
+        setTimeout(next, 750 + Math.random() * 700);
+      };
+      setTimeout(next, 400);
+    });
+  }
 
   render();
 
