@@ -2,7 +2,7 @@
 // Cevaplar SHA-256 ile hash'lenir, metinler base64'e çevrilir; böylece GitHub'daki kaynakta düz görünmezler.
 // Kullanım:  node tools/build.mjs
 import { createHash, randomBytes } from 'node:crypto';
-import { writeFileSync, existsSync } from 'node:fs';
+import { writeFileSync, existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -77,4 +77,8 @@ if (out.stages.length > 5) console.warn('Uyarı: harita 5 durak çiziyor, fazlas
 writeFileSync(join(root, 'js', 'config.js'),
   '// Otomatik üretildi: tools/build.mjs. Elle düzenleme, private/content.mjs dosyasını düzenle.\n' +
   'window.HUNT = ' + JSON.stringify(out, null, 1) + ';\n');
+// Önbellek kırma: index.html'deki css/js linklerine yeni sürüm numarası ver.
+const stamp = Date.now().toString(36);
+const indexPath = join(root, 'index.html');
+writeFileSync(indexPath, readFileSync(indexPath, 'utf8').replace(/(\.(?:css|js))\?v=[^"]*/g, `$1?v=${stamp}`));
 console.log(`js/config.js yazıldı (${out.stages.length} durak).`);
