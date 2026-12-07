@@ -1,0 +1,50 @@
+// private/content.mjs → js/config.js
+// Cevaplar SHA-256 ile hash'lenir, metinler base64'e çevrilir; böylece GitHub'daki kaynakta düz görünmezler.
+// Kullanım:  node tools/build.mjs
+import { createHash, randomBytes } from 'node:crypto';
+import { writeFileSync } from 'node:fs';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { dirname, join } from 'node:path';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const content = (await import(pathToFileURL(join(root, 'private', 'content.mjs')).href + '?t=' + Date.now())).default;
+
+// js/main.js içindeki norm() ile birebir aynı.
+function norm(s) {
+  return String(s).toLocaleLowerCase('tr')
+    .replace(/ı/g, 'i').replace(/ş/g, 's').replace(/ç/g, 'c')
+    .replace(/ğ/g, 'g').replace(/ö/g, 'o').replace(/ü/g, 'u')
+    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9]/g, '');
+}
+const b64 = s => Buffer.from(String(s), 'utf8').toString('base64');
+const sha = s => createHash('sha256').update(s, 'utf8').digest('hex');
+
+const out = {
+  v: 1,
+  title: b64(content.title),
+  intro: b64(content.intro),
+  taunts: content.taunts.map(b64),
+  final: { title: b64(content.final.title), message: b64(content.final.message) },
+  stages: content.stages.map((s, i) => {
+    const salt = randomBytes(6).toString('hex');
+    const answers = [...new Set(s.answers.map(norm).filter(Boolean))];
+    if (!answers.length) throw new Error(`Durak ${i + 1}: cevap yok`);
+    return {
+      riddle: b64(s.riddle),
+      salt,
+      answers: answers.map(a => sha(salt + ':' + a)),
+      hints: (s.hints || []).map(b64),
+      placeName: b64(s.placeName),
+      placeClue: b64(s.placeClue),
+      itemHint: b64(s.itemHint || '')
+    };
+  })
+};
+
+if (out.stages.length > 5) console.warn('Uyarı: harita 5 durak çiziyor, fazlası haritada görünmez.');
+
+writeFileSync(join(root, 'js', 'config.js'),
+  '// Otomatik üretildi: tools/build.mjs. Elle düzenleme, private/content.mjs dosyasını düzenle.\n' +
+  'window.HUNT = ' + JSON.stringify(out, null, 1) + ';\n');
+console.log(`js/config.js yazıldı (${out.stages.length} durak).`);

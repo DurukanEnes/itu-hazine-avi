@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b1d12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hazine">
+<meta name="robots" content="noindex">
+<title>Hazine Haritası</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- KAPAK -->
+  <section id="intro" class="screen">
+    <div class="parchment cover">
+      <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      <p class="kicker">İTÜ Ayazağa · Gizli Rota</p>
+      <h1 id="introTitle">Hazine Haritası</h1>
+      <svg class="compass" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 4"/>
+        <g class="needle">
+          <polygon points="60,8 68,60 60,52 52,60" fill="#8b1e1e"/>
+          <polygon points="60,112 52,60 60,68 68,60" fill="currentColor"/>
+          <polygon points="8,60 60,52 52,60 60,68" fill="currentColor" opacity=".55"/>
+          <polygon points="112,60 60,68 68,60 60,52" fill="currentColor" opacity=".55"/>
+        </g>
+        <circle cx="60" cy="60" r="4" fill="#8b1e1e"/>
+        <text x="60" y="6" text-anchor="middle" font-size="9" fill="currentColor">K</text>
+      </svg>
+      <p id="introText" class="lead"></p>
+      <button id="startBtn" class="btn">Haritayı aç</button>
+    </div>
+  </section>
+
+  <!-- RİDDLE -->
+  <section id="riddle" class="screen" hidden>
+    <div class="topbar">
+      <span id="stageLabel" class="stage-label">I. İşaret</span>
+      <span id="stageDots" class="dots"></span>
+    </div>
+    <div class="parchment card" id="riddleCard">
+      <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      <p class="kicker">Bilmece</p>
+      <p id="riddleText" class="riddle-text"></p>
+      <form id="answerForm" autocomplete="off">
+        <input id="answerInput" type="text" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Cevabın…" aria-label="Cevap">
+        <button class="btn" type="submit">Cevapla</button>
+      </form>
+      <p id="feedback" class="feedback" aria-live="polite"></p>
+      <div id="hints" class="hints"></div>
+      <button id="hintBtn" class="link-btn" type="button">İpucu ister misin?</button>
+    </div>
+    <div id="seal" class="seal" hidden><span>✓</span></div>
+  </section>
+
+  <!-- ROTA -->
+  <section id="route" class="screen" hidden>
+    <div class="topbar">
+      <span id="routeLabel" class="stage-label">Rota açıldı</span>
+    </div>
+    <div class="parchment card">
+      <p class="kicker">Rota açıldı</p>
+      <h2 id="placeName"></h2>
+      <p id="placeClue" class="clue"></p>
+      <p id="itemHint" class="item-hint"></p>
+      <label class="btn btn-big" for="photoInput">Hazineyi buldum 📷</label>
+      <input id="photoInput" type="file" accept="image/*" capture="environment" hidden>
+      <p class="small">Bulduğun şeyin fotoğrafını çek, bir sonraki işaret açılsın.</p>
+    </div>
+    <div class="parchment map-wrap">
+      <svg id="map" viewBox="0 0 300 400" aria-hidden="true"></svg>
+    </div>
+  </section>
+
+  <!-- FİNAL -->
+  <section id="final" class="screen" hidden>
+    <div class="parchment card final-card">
+      <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      <div class="chest" aria-hidden="true">
+        <div class="glow"></div>
+        <div class="lid"></div>
+        <div class="box"></div>
+      </div>
+      <p class="kicker">Son işaret bulundu</p>
+      <h1 id="finalTitle"></h1>
+      <p id="finalMessage" class="final-message"></p>
+    </div>
+    <div class="parchment map-wrap">
+      <svg id="finalMap" viewBox="0 0 300 400" aria-hidden="true"></svg>
+    </div>
+    <h2 class="album-title">Hazine Albümü</h2>
+    <div id="album" class="album"></div>
+    <p class="small center">Fotoğrafa basılı tutarak telefonuna kaydedebilirsin.</p>
+  </section>
+
+  <div id="toast" class="toast" hidden></div>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/photos.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
