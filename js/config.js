@@ -13,8 +13,8 @@ window.HUNT = {
   "RWxpbmRlbiBnZWxlbmluIG1heMSxIGJ1IG11IMOnYW7EsW0/"
  ],
  "final": {
-  "title": "SGF6aW5leWkgYnVsZHVuLCBlY29zcw==",
-  "message": "QsO8dMO8biBpxZ9hcmV0bGVyaSB0ZWsgdGVrIGJ1bGR1bi4KQnVnw7xuw7xuIGhlciBhbsSxIGJ1IGFsYsO8bWRlLgoKScWfxLHEn8SxbSwgaGVyIHphbWFuIHlhbsSxbmRhIG9sYWNhxJ/EsW0gPDM=",
+  "title": "SGF6aW5leWkgYnVsZHVuLCBlY29zdW1tbQ==",
+  "message": "QsO8dMO8biBpxZ9hcmV0bGVyaSB0ZWsgdGVrIGJ1bGR1bi4KQnVnw7xuw7xuIGhlciBhbsSxIGJ1IGFsYsO8bWRlLgoKU2VuaSBjb29vb2trayBzZXZpeW9ydW0gYmViZcSfaW1t",
   "youtube": ""
  },
  "stages": [
@@ -30,13 +30,13 @@ window.HUNT = {
     "xLBUw5zigJluw7xuIGVuIGfDvHplbCBzYWtpbmkgZG/En3J1bGFuZMSxIPCfkZE="
    ],
    "riddle": "xLBUw5zigJluw7xuIGVuIGfDvHplbCBrxLF6xLEgaGVyIGdlY2UgYnVyYWRhIHV5dXIuCkthcMSxc8SxbsSxbiDDtm7DvG5kZW4gZ2XDp2Vya2VuIGthbGJpbSBoxLF6bGFuxLFyLgpLYW1ww7xzw7xuIGVuIGRlxJ9lcmxpIGJpbmFzxLEgc2F5xLFsxLFyLArDp8O8bmvDvCBpw6dpbmRlIHNlbiB2YXJzxLFuLgoKQmlyZGVuIGZhemxhLCDDvMOndGVuIGF64oCmCkhhbmdpIGJsb2s/",
-   "salt": "a7858aaea068",
+   "salt": "09d1a6e3d25e",
    "answers": [
-    "3f99c1e36e72e0c986d763c20d0783365108f70e54e3364bf9cb26b5715910f7",
-    "d1b52f81e6bed5848ad83e5591451b0bdb74873063f477d8baeb0590fd67af90",
-    "f160ebff7492906855ac45084e4acc447114360cb037458b62fd2f403cbfa6e2",
-    "3a96948dce43151fd0aa9d9dcdd45ba60c2833aa8ed7e56c470b9532a25a78cd",
-    "6bf3a06ebda26d6890be7742ff8d3e61e15751c5c9caa1e1010fd07e801f7b0e"
+    "efbc2a5ecdb6cc46e8760cd596749742870b8beef3f13c38e6825938a6b9a50a",
+    "0c1413c4b0cfb7491ae3c087fca5b6285bdb020553283ea5a597b5a099ea1dec",
+    "4cd164d0c6d35c84122878e6feeb233a114679bcad2274e805f16cc22873ae60",
+    "5ce5c75868c2de9abd66246072fb197daaa47de14d3735bdaa56d0eb7c347a5f",
+    "50ecb9fb2846e5dcac0d6168f49435685e37128fad6a7ed5b6569d61047ec0d9"
    ],
    "hints": [
     "S2VuZGkgZXZpbmkgZMO8xZ/DvG4g8J+PoA==",
@@ -55,16 +55,16 @@ window.HUNT = {
     "QW7EsWxhcmxhIGXFn2xlxZ90aSDwn5KL"
    ],
    "riddle": "S2lteWFuxLFuIG1ldGFsbGUgYnVsdcWfdHXEn3UgYmluYWRhCmJpciBrw7bFn2UgdmFyIGtpIGRlcnMgYW5sYXTEsWxtYXogb3JhZGEuCktpbXNlIGfDtnJtZXNpbiBkaXllIGJpcmF6IHNha2xhbsSxcsSxeiwKZHVkYWtsYXIgYnVsdcWfdXIsIG5lZmVzbGVyIGthcsSxxZ/EsXIuCkvEscWfIG9ydGFzxLFuZGEgYmlsZSBoYXZhIMSxc8SxbsSxciBvcmFkYeKApgpTZW5jZSBuZWRlbj8g8J+YjwoKTmVyZXNpPw==",
-   "salt": "7ce1f2002102",
+   "salt": "726a174880d9",
    "answers": [
-    "b84ed1e9c516c1723eae8fb5f629e7a03292ef7f5324ac9e211fb0b2aaf3eed4",
-    "ade57276c8ec4eb25a26263b271fb1e9159c9fa1ab493d33444611fcf6a9f6f2",
-    "420e11c44f47c621e2c1b011c7a80a7d91662eb5f0bb4f14e6edf90146271718",
-    "59190412deb47c5a67160215debee9fd589bea6c5351cce666e04ee843a8543f",
-    "972670c9210ced98d60af0576653d1d2b0b875ab026e2ea86da3ed1a022d71bb",
-    "c4811cb2aadbda1dcb3768f66cc383afc9c48f992488f1de4147593ee32072fa",
-    "e70cbb8e62f975e36f8fbf24684295eeccfa71c8d518991121857939f15dc351",
-    "c0acbd4d73643461c27b4cf65e97ee6868e943ad3b330fe4b0e51506d266db27"
+    "53688f2701c2e7649cf2cf5c8c9eba35e192e33cbe02ba48c1d091f17fdbf231",
+    "ecfa0a58000577e69fb194a08ea0b29234ae5dcd3dd8156f5a40b6fc947d3cb6",
+    "fb46807569bf4d484a2c3a4501e5bbf827bcbdd2b8c5a25b61f1870c32a61e72",
+    "2cee5f875c8e9d6f80919bdfbd8c9f577b94ed7997e9207e74476c946ac252ee",
+    "fb26526f3600bfb250c3ab5b63c6e5bac8989483a11fbc70763986e000f470b4",
+    "47b3a4ed7b905fd7af46c320ce18f23f8913a313951cfdfbffc0484b028b4526",
+    "145c9b1b2111c860e35de3af16fab9bf0b967eda6bd0fca8b62609f47d289188",
+    "337539c6718e3ac0dc8d71d731b52d147bd6f46414c519835ff6c91eebf47ffd"
    ],
    "hints": [
     "S2lteWEgKyBNZXRhbHVyamkgPSA/IPCfp6o=",
