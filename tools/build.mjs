@@ -2,7 +2,7 @@
 // Cevaplar SHA-256 ile hash'lenir, metinler base64'e çevrilir; böylece GitHub'daki kaynakta düz görünmezler.
 // Kullanım:  node tools/build.mjs
 import { createHash, randomBytes } from 'node:crypto';
-import { writeFileSync } from 'node:fs';
+import { writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -25,22 +25,47 @@ const out = {
   title: b64(content.title),
   intro: b64(content.intro),
   taunts: content.taunts.map(b64),
-  final: { title: b64(content.final.title), message: b64(content.final.message) },
+  final: {
+    title: b64(content.final.title),
+    message: b64(content.final.message),
+    youtube: youtubeId(content.final.youtube)
+  },
   stages: content.stages.map((s, i) => {
-    const salt = randomBytes(6).toString('hex');
-    const answers = [...new Set(s.answers.map(norm).filter(Boolean))];
-    if (!answers.length) throw new Error(`Durak ${i + 1}: cevap yok`);
-    return {
-      riddle: b64(s.riddle),
-      salt,
-      answers: answers.map(a => sha(salt + ':' + a)),
-      hints: (s.hints || []).map(b64),
-      placeName: b64(s.placeName),
-      placeClue: b64(s.placeClue),
+    const type = s.type || 'riddle';
+    const st = {
+      type,
+      end: !!s.end,
+      placeName: b64(s.placeName || ''),
+      placeClue: b64(s.placeClue || ''),
       itemHint: b64(s.itemHint || '')
     };
+    if (type === 'riddle') {
+      const salt = randomBytes(6).toString('hex');
+      const answers = [...new Set((s.answers || []).map(norm).filter(Boolean))];
+      if (!answers.length) throw new Error(`Durak ${i + 1}: cevap yok`);
+      Object.assign(st, {
+        riddle: b64(s.riddle),
+        salt,
+        answers: answers.map(a => sha(salt + ':' + a)),
+        hints: (s.hints || []).map(b64)
+      });
+    }
+    if (type === 'photo') {
+      if (!s.image) throw new Error(`Durak ${i + 1}: 'photo' tipi için image gerekli`);
+      if (!existsSync(join(root, s.image))) console.warn(`Uyarı: ${s.image} bulunamadı.`);
+      st.image = b64(s.image);
+    }
+    return st;
   })
 };
+
+// YouTube linkinden video id çıkar (youtu.be/ID, watch?v=ID, shorts/ID, embed/ID).
+function youtubeId(url) {
+  if (!url) return '';
+  const m = String(url).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([A-Za-z0-9_-]{11})/);
+  if (!m) throw new Error('YouTube linki anlaşılamadı: ' + url);
+  return m[1];
+}
 
 if (out.stages.length > 5) console.warn('Uyarı: harita 5 durak çiziyor, fazlası haritada görünmez.');
 

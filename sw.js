@@ -1,6 +1,6 @@
 // Önce ağ, olmazsa önbellek: kampüste çekmeyen yerde de açılsın.
-const CACHE = 'hazine-v1';
-const CORE = ['./', 'index.html', 'css/style.css', 'js/config.js', 'js/photos.js', 'js/main.js', 'manifest.json', 'icon-180.png'];
+const CACHE = 'hazine-v2';
+const CORE = ['./', 'index.html', 'css/style.css', 'js/config.js', 'js/photos.js', 'js/main.js', 'manifest.json', 'icon-180.png', 'assets/ipucu-3.jpg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

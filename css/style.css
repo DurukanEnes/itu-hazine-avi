@@ -189,6 +189,18 @@ h2 { font-size: 23px; margin: 2px 0 8px; font-weight: 700; }
 @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
 
 #placeName { color: var(--wax); }
+.hint-img {
+  display: block; width: 100%; height: auto; margin: 6px 0 14px;
+  border: 6px solid #fbf5e8; box-shadow: 0 6px 16px rgba(0,0,0,.35);
+  transform: rotate(-1.2deg); -webkit-touch-callout: default;
+}
+.hint-img[hidden] { display: none; }
+.video {
+  position: relative; aspect-ratio: 16 / 9; margin: 0 0 16px;
+  border-radius: 6px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.45); background: #000;
+}
+.video[hidden] { display: none; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .clue { font-size: 20px; font-style: italic; margin: 6px 0 10px; white-space: pre-line; }
 .item-hint {
   font-size: 18px; margin: 0; padding: 10px 12px;

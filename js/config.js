@@ -2,7 +2,7 @@
 window.HUNT = {
  "v": 1,
  "title": "ZWNvc3PigJl1biBIYXppbmUgSGFyaXRhc8Sx",
- "intro": "S2FtcMO8c8O8biBiaXIgeWVyaW5kZSBzYW5hIGFpdCBiaXIgaGF6aW5lIHNha2zEsS4gQmXFnyBpxZ9hcmV0IHZhcjsgaGVyIGJpbG1lY2VuaW4gY2V2YWLEsSBzZW5pIGJpciB5ZXJlIGfDtnTDvHJlY2VrLiBCZW4gZGUgaGVwIHlhbsSxbmRhIG9sYWNhxJ/EsW0u",
+ "intro": "S2FtcMO8c8O8biBiaXIgeWVyaW5kZSBzYW5hIGFpdCBiaXIgaGF6aW5lIHNha2zEsS4gQmXFnyBpxZ9hcmV0IHZhcjsgaGVyIGJpcmkgc2VuaSBiaXIgc29ucmFraW5lIGfDtnTDvHJlY2VrLiBCZW4gZGUgaGVwIHlhbsSxbmRhIG9sYWNhxJ/EsW0u",
  "taunts": [
   "WW9rIHlvaywgYmlyIGRhaGEgZMO8xZ/DvG4gZWNvc3Mg8J+nrQ==",
   "SGFyaXRhIMO2eWxlIGRlbWl5b3LigKY=",
@@ -14,97 +14,85 @@ window.HUNT = {
  ],
  "final": {
   "title": "SGF6aW5leWkgYnVsZHVuLCBlY29zcw==",
-  "message": "QsO8dMO8biBpxZ9hcmV0bGVyaSB0ZWsgdGVrIGJ1bGR1bi4KQnVnw7xuw7xuIGhlciBhbsSxIGJ1IGFsYsO8bWRlLgoKScWfxLHEn8SxbSwgaGVyIHphbWFuIHlhbsSxbmRhIG9sYWNhxJ/EsW0gPDM="
+  "message": "QsO8dMO8biBpxZ9hcmV0bGVyaSB0ZWsgdGVrIGJ1bGR1bi4KQnVnw7xuw7xuIGhlciBhbsSxIGJ1IGFsYsO8bWRlLgoKScWfxLHEn8SxbSwgaGVyIHphbWFuIHlhbsSxbmRhIG9sYWNhxJ/EsW0gPDM=",
+  "youtube": ""
  },
  "stages": [
   {
-   "riddle": "WcO8emxlcmNlIHlhcHJhxJ/EsW0gdmFyIGFtYSBhxJ9hw6cgZGXEn2lsaW0uClPEsXJ0xLFtIHZhciBhbWEgecO8csO8bWVtLgpBw6dhcnNhbiBzZW5pIGJhxZ9rYSBkw7xueWFsYXJhIGfDtnTDvHLDvHLDvG0uCkJlbiBuZXlpbT8=",
-   "salt": "77de1909ec47",
+   "type": "riddle",
+   "end": false,
+   "placeName": "Mi4gQmxvaw==",
+   "placeClue": "RXZpbmUgZMO2biBlY29zcy4KR2lyacWfaW4gZXRyYWbEsW5hIGl5aSBiYWsu",
+   "itemHint": "QXJhZMSxxJ/EsW4gxZ9leSBzYXLEseKApiBnw7xuZcWfZSBiYWthciDwn4y7",
+   "riddle": "SGVyIGdlY2UgYmHFn8SxbsSxIHlhc3TEscSfYSBrb3lkdcSfdW4sCmhlciBzYWJhaCBhbGFybcSxbmEga8O8ZnJldHRpxJ9pbiB5ZXIuCkthbXDDvHN0ZSBzZW5pbiBldmluIHNhecSxbMSxcuKApgpQZWtpIGthw6fEsW5jxLEgYmxvaz8=",
+   "salt": "c9449033e286",
    "answers": [
-    "ae89de2cd0da0ce4b37103484cc2640c3f61cdd2a7bb22c5222bb14a37040b93",
-    "c10bd895a1f91c9a81a8fb0289c09ac9efddae4303b10dc5edf948f57fd12a3d",
-    "60c6791f0affe4885002fcbfc910aca6e2111358b9ec6864a4f40e16ab5e7a72",
-    "78d53681faa27144e857849d7a288e13723141fcee5c227325ebae36e499666e"
+    "1b6b17fe48b10b1d574b0c92fa71e37bf800e64910e14808858b72b25890dadf",
+    "abac90ec87800174b2b4757a48d78f951353f3df93230c7772aac14f2588f624",
+    "7a47972d097a86e589e4ac2582321fb9db4cfaa249104dfcd02d6657d0de7b6c",
+    "6187a047b435a1711850090ec77b6f81add6c92e4ded2fe909243a7611dfd852"
    ],
    "hints": [
-    "UmFmbGFyZGEgZHVydXJ1bS4=",
-    "RGVycyDDp2FsxLHFn8SxcmtlbiDDtm7DvG5kZSBhw6fEsWsgZHVyYW4gxZ9leS4="
-   ],
-   "placeName": "TXVzdGFmYSDEsG5hbiBLw7x0w7xwaGFuZXNp",
-   "placeClue": "S2l0YXBsYXLEsW4gdXl1ZHXEn3UgeWVyZSBnaXQuCkdpcmnFn2UgeWFrxLFuIGJpciB5ZXJkZSBiaXIgxZ9leSBzZW5pIGJla2xpeW9yLg==",
-   "itemHint": "QXJhZMSxxJ/EsW4gxZ9leSBzYXLEseKApiBnw7xuZcWfZSBiYWthciDwn4y7"
+    "WXVyZHVudSBkw7zFn8O8biDwn4+g",
+    "QmlyZGVuIGLDvHnDvGssIMO8w6d0ZW4ga8O8w6fDvGsu"
+   ]
   },
   {
-   "riddle": "S2FtcMO8c8O8biBvcnRhc8SxbmRhIGJpciBheW5hecSxbS4KUsO8emfDonJkYSBrxLFyxLHFn8SxcsSxbSwgw7ZyZGVrbGVyIMO8c3TDvG1kZSB5w7x6ZXIuCk5lIGthZGFyIHlhxJ9tdXIgeWHEn3NhIGRhIHllcmltZGVuIGvEsXDEsXJkYW1hbS4=",
-   "salt": "fa7e900c7f6f",
+   "type": "riddle",
+   "end": false,
+   "placeName": "S01CIEvDtsWfZXNp",
+   "placeClue": "S01CIGJpbmFzxLFuYSBnaXQsIGvDtsWfZXNpbmUgYmFrLg==",
+   "itemHint": "S8O8w6fDvGssIHJlbmtsaSBiaXIgxZ9leSBhcsSxeW9yc3VuIPCfjoA=",
+   "riddle": "S2lteWFjxLFsYXIgaWxlIG1ldGFsdXJqaWNpbGVyCmF5bsSxIMOnYXTEsW7EsW4gYWx0xLFuZGEgeWHFn2FyLgrDnMOnIGhhcmZsZSDDp2HEn8SxcsSxcmxhciBiZW5pLgpTZW4gYmVuaSBidWwgYW1hIGnDp2ltZSBnaXJtZTsKa8O2xZ9lbWRlIGJla2xpeW9yIGhhemluZS4=",
+   "salt": "d62acb9d4ff3",
    "answers": [
-    "1c50f4182d2022a1f0eb3d56399640d060ed98f155c3cbfcd85cd3c0c6b99205",
-    "c0c771cace645507f9342031494d6184d5bfa4416a92e4f67f7ac2479e6ea385",
-    "4ec61c3e404411b30df32a81d2dfda2282865e33f2473ee5d1ab77345a3908f7",
-    "bfee97eadec85beaceca4729b0df75c3f4aae2f67c12c53dd133e24b0a3331fd"
+    "b66b0fbe8cfea8c258a3eb0c752940e1bbe0dbc3d28831e45003094f516efdbd",
+    "6fc8cf2184b3f91dfdc554cc0dd98544d81c359bc09afa7f8792d0534a09d94e",
+    "66ebb2c012d3ac1488ed46579d2df466f7db2db861e56816848d36129ef70a25",
+    "f43507b98f652ef11ccc9d2781837a997922e1f1040fe99785613e6b4e8c502d",
+    "7075e8e19d138c74f49d1fe0ff2b76eabbe278c2d5e38e1822799b70e0c26b00",
+    "94bdbdc869e81d845fadc206ab5fa743e7b29a536802cfed2198ac0a9f241ba9",
+    "ebc3a628a6d02c34fd5ca86265a44d61bc9d2e5b87a7fbae6c23056f9fd133bc",
+    "6c6a29f4f769f615792222e8ca4ccaa93b73471d7c130c373c5742fec61460e1"
    ],
    "hints": [
-    "w5ZyZGVrbGVyaSBoYXTEsXJsYSDwn6aG",
-    "SXNsYWsgdmUgYsO8ecO8ayBiaXIg4oCcYXluYeKAnS4="
-   ],
-   "placeName": "QXlhemHEn2EgR8O2bGV0aQ==",
-   "placeClue": "w5ZyZGVrbGVyaW4geWFuxLFuYSBnaXQuCkV0cmFmxLFuZGFraSBiYW5rbGFyZGFuIGJpcmluZSBiYWsu",
-   "itemHint": "S8O8w6fDvGssIHJlbmtsaSBiaXIgxZ9leSBhcsSxeW9yc3VuIPCfjoA="
+    "S2lteWEgKyBNZXRhbHVyamkgPSA/",
+    "w5zDpyBoYXJmOiBL4oCmIE3igKYgQuKApg=="
+   ]
   },
   {
-   "riddle": "UGVyZGUgYcOnxLFsxLFuY2EgbmVmZXNsZXIgdHV0dWx1ci4KScWfxLFrbGFyIHPDtm5lciBhbWEgaGVya2VzIGJhbmEgYmFrYXIuCkFsa8SxxZ8gYmVuaW0gZWttZcSfaW0u",
-   "salt": "d9e7e2d8dc01",
-   "answers": [
-    "f79eb6a50b517b46f81c48609bfc1a4d8da0429fd5ec84f3b98419a5ff6b1a31",
-    "0b0a842b0fda91cbb38e04e823cb60ce0516ee7a5cb2175e2569091a60332917",
-    "e50cb2fab28761ea8a57274d13f3552f6a5c40784d0ee2ffeb610e3ce67f50c4",
-    "bed314896ce0bdd7654df139aaddd12a63e12df59bed48dfe33e04959bcc4031",
-    "78f636eb77d14b985c3521bebdd36864de5077f452fc65213c02a6b28e2b0720"
-   ],
-   "hints": [
-    "R8O2c3RlcmlsZXIgb3JhZGEgeWFwxLFsxLFyLg==",
-    "S2FtcMO8c3Rla2kga8O8bHTDvHIgbWVya2V6aeKApg=="
-   ],
-   "placeName": "U8O8bGV5bWFuIERlbWlyZWwgS8O8bHTDvHIgTWVya2V6aQ==",
-   "placeClue": "S2FtcMO8c8O8biBzYWhuZXNpbmUgZ2l0LgpHaXJpxZ8gbWVyZGl2ZW5sZXJpbmUgaXlpIGJhay4=",
-   "itemHint": "QmlyIHphcmYgc2VuaSBiZWtsaXlvciDinInvuI8="
+   "type": "photo",
+   "end": false,
+   "placeName": "Rm90b8SfcmFmdGFraSBZZXI=",
+   "placeClue": "QnUgc2VmZXIgYmlsbWVjZSB5b2suCkJ1IGZvdG/En3JhZiBuZXJlZGUgw6dla2lsZGk/IE9yYXlhIGdpdC4=",
+   "itemHint": "VmFyZMSxxJ/EsW5kYSBiaXIgZm90b8SfcmFmIMOnZWssIHlldGVyIPCfk7g=",
+   "image": "YXNzZXRzL2lwdWN1LTMuanBn"
   },
   {
-   "riddle": "w5Zuw7xtZGUgecO8emxlcmNlIGtpxZ9pIG90dXJ1cjsKa2ltaSB5YXphciwga2ltaSB1eXVyLgrDnHN0w7xtZSB5YXrEsWxhbiBoZXIgxZ9leSwKc2lsaW5pbmNlIHVudXR1bHVyLg==",
-   "salt": "a5414bfc1323",
-   "answers": [
-    "0e2ad8e688aa8508b0b20cd27804fbd5dc7013f0ec60cb5e8cbd21977c4e9299",
-    "e214fcd44563ad176d5c50d11d42b05a1bf9ff96f75107d08d3b58aa999ed742",
-    "fa90b46f592439f1da81412fe780d07310cc8e1de893d0726ba5fff6e17d62a5",
-    "e27e1fe4457ce8da94d5fbdd7e3803235b2d305064fec7cb626ed6d8167fcac1",
-    "b4d42f6379dbeafaa5401833779d184cceb8af33d7184a768c8ae0b0027fea01",
-    "6bc10d2a9d79cf619b744e1b65a86c91661a9658b81e5037e6ebf2ea84a4f1c0"
-   ],
-   "hints": [
-    "SG9jYWxhciBiYW5hIHlhemFyLg==",
-    "VGViZcWfaXIgeWEgZGEga2FsZW3igKY="
-   ],
-   "placeName": "TUVEIOKAkyBNZXJrZXppIERlcnNsaWs=",
-   "placeClue": "RGVyc2xlcmluIGVuIGthbGFiYWzEsWsgb2xkdcSfdSBiaW5heWEgZ2l0LgpHaXJpxZ90ZWtpIGvDtsWfZWxlcmUgYmFrLg==",
-   "itemHint": "VGF0bMSxIGJpciDFn2V5IGFyxLF5b3JzdW4g8J+Nqw=="
+   "type": "surprise",
+   "end": false,
+   "placeName": "U8O8cnByaXogRHVyYWs=",
+   "placeClue": "QnUgc2VmZXIgeW9sdSBiZW4gYmlsaXlvcnVtLgpFbGltaSB0dXQsIHNlbmkgYmlyIHllcmUgZ8O2dMO8csO8eW9ydW0g8J+ZiA==",
+   "itemHint": "VmFyZMSxxJ/EsW3EsXpkYSBiaXIgZm90b8SfcmFmIMOnZWsg8J+TuA=="
   },
   {
-   "riddle": "QXlha2xhIHZ1cnVsdXJ1bSwgZmlsZXllIGthdnXFn3VuY2EgaGVya2VzIGJhxJ/EsXLEsXIuCsOcw6cgaGFyZmxpeWltLCBhbWEga29jYSBiaXIgc3RhdCBiZW5pIGJla2xlci4=",
-   "salt": "138692ff79dc",
+   "type": "riddle",
+   "end": true,
+   "placeName": "SGF6aW5l",
+   "placeClue": "",
+   "itemHint": "",
+   "riddle": "VEFTTEFLIOKAkyBidW51IGRlxJ9pxZ90aXI6CkFsdMSxbiBkZcSfaWxpbSwgZ8O8bcO8xZ8gZGXEn2lsaW0sCnNhbmTEsWt0YSBzYWtsYW5tYW0gYW1hIHlpbmUgZGUgZW4gZGXEn2VybGl5aW0uCkJ1IG95dW51biBzb251bmRhIG5lIHZhcj8=",
+   "salt": "8483d7221c92",
    "answers": [
-    "f86562bbb615670f8ebdddbe86ebb261de1e0ebac8037eef09bd4f273dd6916c",
-    "10744b7b0e778c0c80cb5e4eaa6787bf203c5d1105e79a7adf6b1b08f87bcc66",
-    "1cd22699f927c64cf3a0428f3cd693e9da32d40a5c9644d82fcb145e5824f906",
-    "6b953140de709312940016b37b5b45bb971c03b2cb2bbdcb5707ad48329c4286",
-    "02844b5f3bfb2aa5e45df82d3c2114595a240a16c1fbe3cbfd2acdc8fc2cb6a2"
+    "d7934f9109ca531fb922304476c5a59070d5b425e55d2c8a4791ac7a3e73b81a",
+    "5587a307ad50afe3983bf01ca15c24d747b9df5423947af3f25196b434f64237",
+    "7a745cc21c56158f45b441bc07be5ada32c47f3b86764f75810c4bae5ef12980",
+    "5faef9e12ebe116b919d0de092abb68dcc2876cf1fd4ee30050b18abb0f27c44",
+    "7d7fa8dd0af49ebe3a795e072278ca9ac9c420df625035162c7367934fda412f"
    ],
    "hints": [
-    "VHJpYsO8bmxlciDwn5Oj",
-    "S2FsZSB2ZSBmaWxl4oCm"
-   ],
-   "placeName": "xLBUw5wgU3RhZHl1bXU=",
-   "placeClue": "U29uIGR1cmFrOiBrYW1ww7xzw7xuIHN0YWTEsW5hIGdpdC4KVHJpYsO8bmxlcmUgYmFr4oCmIGhhemluZSBvcmFkYS4=",
-   "itemHint": "U29uIGhhemluZTogYmlyIHphbWJhayB2ZSBiZW5pIGJ1bGFjYWtzxLFuIPCfjLg="
+    "SGFyaXRhbsSxbiBhZMSxbmEgYmFrIPCfl7rvuI8="
+   ]
   }
  ]
 };

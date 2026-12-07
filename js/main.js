@@ -50,16 +50,21 @@
 
   // ---------- İçerik ----------
   const stages = H.stages.map(s => ({
-    riddle: dec(s.riddle),
+    type: s.type || 'riddle',
+    end: !!s.end,
+    riddle: s.riddle ? dec(s.riddle) : '',
     salt: s.salt,
-    answers: s.answers,
-    hints: s.hints.map(dec),
+    answers: s.answers || [],
+    hints: (s.hints || []).map(dec),
+    image: s.image ? dec(s.image) : '',
     placeName: dec(s.placeName),
     placeClue: dec(s.placeClue),
     itemHint: dec(s.itemHint)
   }));
   const N = stages.length;
   const taunts = H.taunts.map(dec);
+  // Bir durak bilmeceyle mi başlıyor, yoksa doğrudan yer/foto ekranıyla mı?
+  const phaseFor = i => i >= N ? 'final' : (stages[i].type === 'riddle' ? 'riddle' : 'route');
 
   // ---------- Durum ----------
   let state = load();
@@ -80,7 +85,7 @@
     }
     if (q.has('stage')) {
       const k = Math.max(1, Math.min(N + 1, parseInt(q.get('stage'), 10) || 1));
-      state = k > N ? { stage: N, phase: 'final', hints: 0 } : { stage: k - 1, phase: 'riddle', hints: 0 };
+      state = k > N ? { stage: N, phase: 'final', hints: 0 } : { stage: k - 1, phase: phaseFor(k - 1), hints: 0 };
       touched = true;
     }
     if (touched) {
@@ -141,7 +146,12 @@
 
   function renderRoute(animate) {
     const s = stages[state.stage];
-    $('routeLabel').textContent = ROMAN[state.stage] + '. İşaret çözüldü';
+    const riddle = s.type === 'riddle';
+    $('routeLabel').textContent = ROMAN[state.stage] + '. İşaret' + (riddle ? ' çözüldü' : '');
+    $('routeKicker').textContent = riddle ? 'Rota açıldı' : s.type === 'photo' ? 'Fotoğraftaki yeri bul' : 'Sürpriz durak';
+    const img = $('hintImg');
+    img.hidden = !s.image;
+    if (s.image) { img.src = s.image; img.alt = 'İpucu fotoğrafı'; } else img.removeAttribute('src');
     $('placeName').textContent = s.placeName;
     $('placeClue').textContent = s.placeClue;
     $('itemHint').textContent = s.itemHint;
@@ -153,9 +163,20 @@
     $('finalTitle').textContent = dec(H.final.title);
     $('finalMessage').textContent = dec(H.final.message);
     drawMap($('finalMap'), N - 1, false, true);
+    const video = $('video');
+    if (H.final.youtube && !video.firstChild) {
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(H.final.youtube) + '?playsinline=1&rel=0';
+      f.title = 'Video';
+      f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      video.appendChild(f);
+    }
+    video.hidden = !H.final.youtube;
     show('final');
     const album = $('album'); album.textContent = '';
     for (let i = 0; i < N; i++) {
+      if (stages[i].end) continue; // son bilmecede foto yok
       const fig = document.createElement('figure');
       fig.className = 'polaroid';
       fig.style.animationDelay = (0.4 + i * 0.25) + 's';
@@ -254,7 +275,7 @@
   // ---------- Etkileşim ----------
   let busy = false;
   $('startBtn').addEventListener('click', () => {
-    state.phase = 'riddle'; state.hints = 0; save(); render();
+    state.phase = phaseFor(state.stage); state.hints = 0; save(); render();
   });
 
   $('answerForm').addEventListener('submit', e => {
@@ -279,7 +300,9 @@
       setTimeout(() => {
         seal.hidden = true;
         busy = false;
-        state.phase = 'route'; state.hints = 0; save();
+        if (s.end) { state.stage = N; state.phase = 'final'; }
+        else state.phase = 'route';
+        state.hints = 0; save();
         render(true);
       }, 1300);
     } else {
@@ -305,7 +328,7 @@
     await window.Photos.save(state.stage, file);
     toast('Hazine kaydedildi ✨');
     state.stage++; state.hints = 0;
-    state.phase = state.stage >= N ? 'final' : 'riddle';
+    state.phase = phaseFor(state.stage);
     save();
     setTimeout(() => { busy = false; render(); }, 700);
   });
