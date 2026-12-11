@@ -65,7 +65,7 @@
   const N = stages.length;
   const taunts = H.taunts.map(dec);
   // Bir durak bilmeceyle mi başlıyor, yoksa doğrudan yer/foto ekranıyla mı?
-  const phaseFor = i => i >= N ? 'final' : (stages[i].type === 'riddle' ? 'riddle' : 'route');
+  const phaseFor = i => i >= N ? (H.final.youtube ? 'video' : 'final') : (stages[i].type === 'riddle' ? 'riddle' : 'route');
 
   // ---------- Durum ----------
   let state = load();
@@ -86,7 +86,7 @@
     }
     if (q.has('stage')) {
       const k = Math.max(1, Math.min(N + 1, parseInt(q.get('stage'), 10) || 1));
-      state = k > N ? { stage: N, phase: 'final', hints: 0 } : { stage: k - 1, phase: phaseFor(k - 1), hints: 0 };
+      state = k > N ? { stage: N, phase: phaseFor(N), hints: 0 } : { stage: k - 1, phase: phaseFor(k - 1), hints: 0 };
       touched = true;
     }
     if (touched) {
@@ -163,12 +163,9 @@
     show('route');
   }
 
-  async function renderFinal() {
-    $('finalTitle').textContent = dec(H.final.title);
-    $('finalMessage').textContent = dec(H.final.message);
-    drawMap($('finalMap'), N - 1, false, true);
+  function renderVideo() {
     const video = $('video');
-    if (H.final.youtube && !video.firstChild) {
+    if (!video.firstChild) {
       const f = document.createElement('iframe');
       f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(H.final.youtube) + '?playsinline=1&rel=0' + (H.final.youtubeStart ? '&start=' + H.final.youtubeStart : '');
       f.title = 'Video';
@@ -176,7 +173,14 @@
       f.allowFullscreen = true;
       video.appendChild(f);
     }
-    video.hidden = !H.final.youtube;
+    show('videoScreen');
+  }
+
+  async function renderFinal() {
+    $('finalTitle').textContent = dec(H.final.title);
+    $('finalMessage').textContent = dec(H.final.message);
+    drawMap($('finalMap'), N - 1, false, true);
+    $('rewatchBtn').hidden = !H.final.youtube;
     show('final');
     const album = $('album'); album.textContent = '';
     for (let i = 0; i < N; i++) {
@@ -204,7 +208,8 @@
   function render(animate) {
     if (state.phase === 'riddle') renderRiddle();
     else if (state.phase === 'route') renderRoute(animate);
-    else if (state.phase === 'final') renderFinal();
+    else if (state.phase === 'video' && H.final.youtube) renderVideo();
+    else if (state.phase === 'final' || state.phase === 'video') renderFinal();
     else renderIntro();
   }
 
@@ -317,6 +322,16 @@
       do { t = taunts[Math.floor(Math.random() * taunts.length)]; } while (taunts.length > 1 && t === fb.textContent);
       fb.textContent = t;
     }
+  });
+
+  $('toFinalBtn').addEventListener('click', () => {
+    // videoyu durdurmak için iframe'i kaldır
+    $('video').textContent = '';
+    state.phase = 'final'; save(); render();
+  });
+
+  $('rewatchBtn').addEventListener('click', () => {
+    state.phase = 'video'; save(); render();
   });
 
   $('hintBtn').addEventListener('click', () => {

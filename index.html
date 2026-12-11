@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=mxj1nihz">
+<link rel="stylesheet" href="css/style.css?v=mxj1uset">
 </head>
 <body>
 <main id="app">
@@ -83,6 +83,19 @@
     </div>
   </section>
 
+  <!-- VİDEO (5. fotodan sonra) -->
+  <section id="videoScreen" class="screen" hidden>
+    <div class="topbar"><span class="stage-label">Son kilit açıldı 🔓</span></div>
+    <div class="parchment card center">
+      <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      <p class="kicker">Hazinenin son parçası</p>
+      <h2>Bunu senin için hazırladım</h2>
+      <div id="video" class="video"></div>
+      <p class="small">Videoyu açmak için ortadaki oynat tuşuna bas ▶️</p>
+      <button id="toFinalBtn" class="btn btn-big" type="button">Hazineyi aç 🗝️</button>
+    </div>
+  </section>
+
   <!-- FİNAL -->
   <section id="final" class="screen" hidden>
     <div class="parchment card final-card">
@@ -96,13 +109,13 @@
       <h1 id="finalTitle"></h1>
       <p id="finalMessage" class="final-message"></p>
     </div>
-    <div id="video" class="video" hidden></div>
     <div class="parchment map-wrap">
       <svg id="finalMap" viewBox="0 0 300 400" aria-hidden="true"></svg>
     </div>
     <h2 class="album-title">Hazine Albümü</h2>
     <div id="album" class="album"></div>
     <p class="small center">Fotoğrafa basılı tutarak telefonuna kaydedebilirsin.</p>
+    <p class="center"><button id="rewatchBtn" class="link-btn rewatch" type="button" hidden>🎬 Videoyu tekrar izle</button></p>
   </section>
 
   <div id="verify" class="verify" hidden>
@@ -118,8 +131,8 @@
   <div id="toast" class="toast" hidden></div>
 </main>
 
-<script src="js/config.js?v=mxj1nihz"></script>
-<script src="js/photos.js?v=mxj1nihz"></script>
-<script src="js/main.js?v=mxj1nihz"></script>
+<script src="js/config.js?v=mxj1uset"></script>
+<script src="js/photos.js?v=mxj1uset"></script>
+<script src="js/main.js?v=mxj1uset"></script>
 </body>
 </html>

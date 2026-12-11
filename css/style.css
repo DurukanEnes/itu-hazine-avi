@@ -200,6 +200,8 @@ h2 { font-size: 23px; margin: 2px 0 8px; font-weight: 700; }
   border-radius: 6px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.45); background: #000;
 }
 .video[hidden] { display: none; }
+#videoScreen .video { margin: 14px 0 6px; }
+.rewatch { color: var(--gold); font-size: 18px; margin-top: 14px; }
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .clue { font-size: 20px; font-style: italic; margin: 6px 0 10px; white-space: pre-line; }
 .item-hint {
