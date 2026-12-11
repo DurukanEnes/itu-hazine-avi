@@ -28,7 +28,8 @@ const out = {
   final: {
     title: b64(content.final.title),
     message: b64(content.final.message),
-    youtube: youtubeId(content.final.youtube)
+    youtube: youtubeId(content.final.youtube),
+    youtubeStart: youtubeStart(content.final.youtube)
   },
   stages: content.stages.map((s, i) => {
     const type = s.type || 'riddle';
@@ -63,6 +64,16 @@ const out = {
     return st;
   })
 };
+
+// Linkteki başlangıç saniyesi (t=66s, t=1m6s, t=66, start=66).
+function youtubeStart(url) {
+  const m = String(url || '').match(/[?&#](?:t|start)=([0-9hms]+)/);
+  if (!m) return 0;
+  const v = m[1];
+  if (/^\d+$/.test(v)) return +v;
+  const p = v.match(/(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?/);
+  return (+(p[1] || 0)) * 3600 + (+(p[2] || 0)) * 60 + (+(p[3] || 0));
+}
 
 // YouTube linkinden video id çıkar (youtu.be/ID, watch?v=ID, shorts/ID, embed/ID).
 function youtubeId(url) {

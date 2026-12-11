@@ -170,7 +170,7 @@
     const video = $('video');
     if (H.final.youtube && !video.firstChild) {
       const f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(H.final.youtube) + '?playsinline=1&rel=0';
+      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(H.final.youtube) + '?playsinline=1&rel=0' + (H.final.youtubeStart ? '&start=' + H.final.youtubeStart : '');
       f.title = 'Video';
       f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
       f.allowFullscreen = true;
@@ -359,7 +359,7 @@
               URL.revokeObjectURL(url);
               resolve();
             }, 1500);
-          }, 400);
+          }, 1400); // son adımdan sonra 1 sn ekstra "inceleme" 
           return;
         }
         const li = document.createElement('li');
