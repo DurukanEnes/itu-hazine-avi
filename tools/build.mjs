@@ -21,7 +21,7 @@ const b64 = s => Buffer.from(String(s), 'utf8').toString('base64');
 const sha = s => createHash('sha256').update(s, 'utf8').digest('hex');
 
 const out = {
-  v: 1,
+  v: 2,
   title: b64(content.title),
   intro: b64(content.intro),
   taunts: content.taunts.map(b64),
@@ -83,7 +83,7 @@ function youtubeId(url) {
   return m[1];
 }
 
-if (out.stages.length > 5) console.warn('Uyarı: harita 5 durak çiziyor, fazlası haritada görünmez.');
+if (out.stages.length > 6) console.warn('Uyarı: harita 6 durak çiziyor, fazlası haritada görünmez.');
 
 writeFileSync(join(root, 'js', 'config.js'),
   '// Otomatik üretildi: tools/build.mjs. Elle düzenleme, private/content.mjs dosyasını düzenle.\n' +

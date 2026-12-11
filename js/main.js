@@ -215,7 +215,7 @@
 
   // ---------- Harita ----------
   const START = [48, 378];
-  const PTS = [[212, 326], [78, 258], [228, 192], [86, 124], [206, 62]];
+  const PTS = [[200, 340], [80, 288], [226, 232], [84, 176], [222, 118], [110, 58]];
   const SVGNS = 'http://www.w3.org/2000/svg';
   function el(tag, attrs, parent) {
     const e = document.createElementNS(SVGNS, tag);
@@ -284,6 +284,7 @@
   // ---------- Etkileşim ----------
   let busy = false;
   $('startBtn').addEventListener('click', () => {
+    if (state.stage === 0) window.Photos.clear(); // yeni oyun: eski test fotoğrafları albüme karışmasın
     state.phase = phaseFor(state.stage); state.hints = 0; save(); render();
   });
 
